@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"c:\\\\Users\\\\andy_\\\\Downloads\\\\demo_guestmedical\")",
+      "WebFetch(domain:www.pexels.com)",
+      "Bash(curl -s -L --max-time 20 -A Mozilla/5.0 https://www.pexels.com/video/__TRACKED_VAR__/)",
+      "Bash(node -e ' *)",
+      "PowerShell($edge = \"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"; if \\(-not \\(Test-Path $edge\\)\\) { $edge = \"C:\\\\Program Files\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\" }; & $edge --headless=new --disable-gpu --remote-debugging-port=9223 --user-data-dir=\"C:\\\\Users\\\\andy_\\\\Downloads\\\\demo_guestmedical\\\\.ep2\" --window-size=1280,900 about:blank; Start-Sleep -Seconds 3; \"launched\")",
+      "Bash(curl -s http://localhost:9223/json/list)",
+      "Bash(python3 -c \"import json,sys; t=[x for x in json.load\\(sys.stdin\\) if x.get\\('type'\\)=='page']; print\\(t[0]['webSocketDebuggerUrl'] if t else 'no page'\\)\")",
+      "Bash(node -e \"const d=[]; process.stdin.on\\('data',c=>d.push\\(c\\)\\); process.stdin.on\\('end',\\(\\)=>{ const j=JSON.parse\\(d.join\\(''\\)\\); const t=j.find\\(x=>x.type==='page'\\); console.log\\(t?t.webSocketDebuggerUrl:'no page'\\); }\\);\")",
+      "Bash(taskkill //IM msedge.exe //F)",
+      "PowerShell($edge = \"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"; if \\(-not \\(Test-Path $edge\\)\\) { $edge = \"C:\\\\Program Files\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\" }; & $edge --headless=new --disable-gpu --remote-debugging-port=9224 --user-data-dir=\"C:\\\\Users\\\\andy_\\\\Downloads\\\\demo_guestmedical\\\\.ep3\" --window-size=390,900 about:blank)",
+      "Bash(curl -s http://localhost:9224/json/list)"
+    ]
+  }
+}
