@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMA Assistance | Atención Médica Domiciliaria</title>
+  <meta name="description" content="Guest Medical Assistance: atención médica profesional en la comodidad de su hogar. Cuidados, tratamientos y controles médicos con seguimiento integral de pacientes." />
+  <link rel="icon" type="image/png" href="assets/images/logo-guest-medical.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --azul: #4A73D4;
+      --azul-dark: #2f4fa3;
+      --cian: #82D4E3;
+      --navy: #1B2A5B;
+      --navy-2: #16224a;
+      --bg: #ffffff;
+      --bg-soft: #F5F7FB;
+      --bg-blue-soft: #aebff0;
+      --text: #1f2a44;
+      --muted: #6B7280;
+      --white: #ffffff;
+      --radius: 28px;
+      --radius-sm: 16px;
+      --shadow: 0 18px 40px rgba(27, 42, 91, 0.10);
+      --shadow-lg: 0 30px 60px rgba(27, 42, 91, 0.18);
+      --grad: linear-gradient(120deg, var(--cian), var(--azul));
+      --maxw: 1200px;
+    }
+
+    /* [5] Fix: overflow-x on both html and body prevents the ghost scroll */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: hidden; }
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    [v-cloak] { display: none; }
+
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+    section { position: relative; }
+    .section-pad { padding: clamp(60px, 9vw, 110px) 0; }
+
+    /* ---------- Pills / headings ---------- */
+    .pill-title {
+      display: inline-block;
+      background: var(--cian);
+      color: var(--white);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      padding: 14px 42px;
+      border-radius: 999px;
+      box-shadow: 0 12px 26px rgba(130, 212, 227, 0.45);
+    }
+    .eyebrow {
+      color: var(--azul);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    .section-head { text-align: center; margin-bottom: clamp(36px, 5vw, 60px); }
+    .section-head p.lead { color: var(--muted); max-width: 640px; margin: 18px auto 0; }
+    h1, h2, h3 { line-height: 1.15; color: var(--navy); font-weight: 700; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 0.98rem;
+      padding: 14px 28px; border-radius: 999px; border: 2px solid transparent;
+      cursor: pointer; transition: all .25s ease; white-space: nowrap;
+    }
+    .btn svg { flex: none; display: block; }
+    .btn-primary { background: var(--azul); color: #fff; box-shadow: 0 12px 24px rgba(74,115,212,.35); }
+    .btn-primary:hover { background: var(--azul-dark); transform: translateY(-2px); }
+    .btn-cian { background: var(--cian); color: var(--navy); }
+    .btn-cian:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+    .btn-ghost:hover { background: #fff; color: var(--navy); }
+    .btn-outline { background: transparent; color: var(--azul); border-color: var(--azul); }
+    .btn-outline:hover { background: var(--azul); color: #fff; }
+
+    /* ---------- Header ---------- */
+    header.nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
+      padding: 16px 0;
+    }
+    header.nav.scrolled { background: rgba(255,255,255,.96); box-shadow: 0 6px 24px rgba(27,42,91,.08); backdrop-filter: blur(8px); padding: 10px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 50px; width: auto; }
+    .brand-name { font-weight: 800; color: var(--navy); font-size: 1.05rem; line-height: 1; }
+    .brand-name span { display: block; font-weight: 500; font-size: .72rem; letter-spacing: 3px; color: var(--azul); }
+    header.nav:not(.scrolled) .brand-name,
+    header.nav:not(.scrolled) .nav-links a { color: #fff; }
+    header.nav:not(.scrolled) .brand-name span { color: var(--cian); }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-weight: 500; font-size: .92rem; position: relative; transition: color .2s; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0; background: var(--cian); transition: width .25s; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--cian) !important; }
+
+    .nav-cta { display: flex; align-items: center; gap: 14px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 6px; }
+    .hamburger span { width: 26px; height: 3px; border-radius: 3px; background: var(--navy); transition: .3s; }
+    header.nav:not(.scrolled) .hamburger span { background: #fff; }
+
+    /* ---------- Hero ---------- */
+    .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+    }
+    .hero .overlay {
+      position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(110deg, rgba(27,42,91,.94) 0%, rgba(27,42,91,.82) 45%, rgba(47,79,163,.55) 100%);
+    }
+    .hero-content { padding-top: 120px; padding-bottom: 60px; width: 100%; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    .hero-text { color: #fff; }
+    .hero-text .eyebrow { color: var(--cian); }
+    .hero h1 { color: #fff; font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; }
+    .hero h1 .accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p.sub { color: rgba(255,255,255,.88); font-size: clamp(1rem, 1.6vw, 1.18rem); margin: 22px 0 32px; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-badges { display: flex; gap: 26px; margin-top: 40px; flex-wrap: wrap; }
+    .hero-badges .b { color: #fff; }
+    .hero-badges .b strong { display: block; font-size: 1.7rem; color: var(--cian); }
+    .hero-badges .b span { font-size: .85rem; color: rgba(255,255,255,.8); }
+    .hero-card-side { display: flex; justify-content: flex-end; }
+    .hero-quick {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      border-radius: var(--radius); padding: 28px; max-width: 360px; width: 100%; color: #fff; backdrop-filter: blur(6px);
+    }
+    .hero-quick h3 { color: #fff; font-size: 1.2rem; margin-bottom: 6px; }
+    .hero-quick p { color: rgba(255,255,255,.82); font-size: .9rem; margin-bottom: 18px; }
+    .hero-quick .qrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .hero-quick .qrow .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--cian); color: var(--navy); display: grid; place-items: center; flex: none; }
+
+    /* [2] scroll-cue hidden on mobile */
+    .scroll-cue { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.7); font-size: .8rem; text-align: center; z-index: 2; }
+    .scroll-cue .mouse { width: 24px; height: 38px; border: 2px solid rgba(255,255,255,.6); border-radius: 14px; margin: 0 auto 8px; position: relative; }
+    .scroll-cue .mouse::after { content:''; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:4px; height:7px; border-radius:3px; background:#fff; animation: wheel 1.5s infinite; }
+    @keyframes wheel { 0%{opacity:1; top:7px} 100%{opacity:0; top:18px} }
+
+    /* ---------- Servicios ---------- */
+    .bg-soft { background: var(--bg-soft); }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .card {
+      background: #fff; border-radius: var(--radius-sm); padding: 32px 26px;
+      box-shadow: var(--shadow); transition: transform .28s ease, box-shadow .28s ease; border: 1px solid #eef1f8;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    /* [3] Icon container now uses outline-friendly gradient ring instead of filled bg */
+    .card .icon {
+      width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(130,212,227,.15), rgba(74,115,212,.18));
+      color: var(--azul); margin-bottom: 18px; border: 1.5px solid rgba(74,115,212,.2);
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    /* ---------- Especialidades ---------- */
+    .especialidades { background: #fff; overflow: hidden; }
+    .hex-bg { position: absolute; inset: 0; z-index: 0; opacity: .5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2382D4E3' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M28 0l24 14v28L28 56 4 42V14z'/%3E%3Cpath d='M28 50l24 14v28L28 106 4 92V64z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 90px auto;
+    }
+    .especialidades .container { position: relative; z-index: 1; }
+    .esp-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 60px; max-width: 760px; margin: 0 auto; }
+    .esp-item {
+      display: flex; align-items: center; gap: 14px; justify-content: center;
+      background: #fff; border: 1px solid #e8edf9; border-radius: 14px; padding: 16px 20px;
+      font-weight: 600; color: var(--azul); transition: all .25s; cursor: default;
+    }
+    .esp-item:hover { background: var(--azul); color: #fff; transform: translateX(4px); box-shadow: var(--shadow); }
+    .esp-item .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cian); flex: none; }
+    .esp-item:hover .dot { background: #fff; }
+
+    /* ---------- Nosotros ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    /* [5] about-img overflow visible but float-stat uses positive offset to stay in bounds */
+    .about-img { position: relative; }
+    .about-img img { border-radius: var(--radius); box-shadow: var(--shadow-lg); width: 100%; object-fit: cover; aspect-ratio: 4/3.4; }
+    .about-img .float-stat {
+      position: absolute; bottom: -22px; left: 16px; background: #fff; border-radius: 18px;
+      padding: 18px 24px; box-shadow: var(--shadow-lg); display: flex; gap: 14px; align-items: center;
+    }
+    .about-img .float-stat .n { font-size: 1.9rem; font-weight: 800; color: var(--azul); }
+    .about-img .float-stat .t { font-size: .82rem; color: var(--muted); max-width: 110px; }
+    .tabs { display: flex; gap: 10px; margin: 22px 0 18px; flex-wrap: wrap; }
+    .tab { padding: 9px 20px; border-radius: 999px; background: var(--bg-soft); color: var(--navy); font-weight: 600; font-size: .9rem; cursor: pointer; border: 1px solid #e8edf9; transition: .2s; }
+    .tab.active { background: var(--azul); color: #fff; border-color: var(--azul); }
+    .about-text h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    .about-body { color: var(--muted); min-height: 96px; }
+    .values-list { margin-top: 16px; display: grid; gap: 10px; }
+    .values-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: .95rem; }
+    .values-list .ck { color: var(--azul); flex: none; margin-top: 3px; }
+
+    .quote-card {
+      margin-top: clamp(40px, 6vw, 70px);
+      background: var(--bg-blue-soft); border-radius: var(--radius);
+      padding: clamp(34px, 5vw, 56px); text-align: center; position: relative;
+    }
+    .quote-card p.q { color: var(--navy); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 500; max-width: 880px; margin: 0 auto; }
+    .quote-card p.q b { color: var(--azul-dark); }
+    .quote-card .author { margin-top: 24px; }
+    .quote-card .author .name { color: var(--azul-dark); font-weight: 700; font-size: 1.15rem; }
+    .quote-card .author .role { color: var(--navy); }
+    .quote-mark { font-size: 4rem; color: rgba(255,255,255,.6); line-height: .5; font-family: Georgia, serif; }
+
+    /* ---------- Testimonios ---------- */
+    .testi { background: var(--navy); color: #fff; }
+    .testi .section-head h2, .testi .pill-title { color: #fff; }
+    .testi-wrap { max-width: 760px; margin: 0 auto; }
+    .video-frame { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); background: #000; position: relative; }
+    .video-frame video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    /* [6] Custom mute toggle button */
+    .mute-btn {
+      position: absolute; bottom: 14px; right: 14px; z-index: 3;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,.55); color: #fff; border: none; cursor: pointer;
+      display: grid; place-items: center; transition: background .2s; flex: none;
+    }
+    .mute-btn:hover { background: rgba(0,0,0,.78); }
+    .mute-btn svg { display: block; }
+    .testi-meta { text-align: center; margin-top: 22px; }
+    .testi-meta .name { font-weight: 700; font-size: 1.2rem; color: #fff; }
+    .testi-meta .role { color: var(--cian); }
+    .testi-nav { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+    .testi-nav button {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer; font-weight: 500; transition: .2s; font-family: inherit;
+    }
+    .testi-nav button.active, .testi-nav button:hover { background: var(--cian); color: var(--navy); border-color: var(--cian); }
+
+    /* ---------- Convenios ---------- */
+    .conv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .conv-item {
+      background: #fff; border: 1px solid #eef1f8; border-radius: var(--radius-sm); padding: 26px;
+      display: grid; place-items: center; min-height: 110px; filter: grayscale(1); opacity: .7; transition: .3s;
+    }
+    .conv-item:hover { filter: grayscale(0); opacity: 1; box-shadow: var(--shadow); transform: translateY(-4px); }
+    .conv-logo { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 700; font-size: 1.05rem; }
+    .conv-logo .badge { width: 34px; height: 34px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; color: #fff; font-size: .9rem; }
+
+    /* ---------- Contacto ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 34px; align-items: stretch; }
+    .contact-card {
+      background: var(--bg-blue-soft); border-radius: var(--radius); padding: clamp(28px, 4vw, 44px); height: 100%;
+    }
+    .contact-card h3 { color: var(--navy); font-size: 1.6rem; text-align: center; margin-bottom: 24px; }
+    .c-row { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; }
+    .c-row .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; flex: none; }
+    .c-row .info b { color: var(--navy); display: block; font-weight: 600; font-size: .92rem; }
+    .c-row .info span { color: var(--navy); opacity: .85; font-size: .92rem; }
+    .socials { display: flex; gap: 14px; justify-content: center; margin-top: 22px; }
+    .socials a { width: 46px; height: 46px; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; transition: .25s; }
+    .socials a:hover { background: var(--cian); color: var(--navy); transform: translateY(-3px); }
+
+    /* [7] Map fills the right column of the contact grid */
+    .map-col { display: flex; flex-direction: column; }
+    .map-wrap { flex: 1; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); min-height: 420px; }
+    .map-wrap iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+
+    /* ---------- Footer ---------- */
+    footer.site {
+      background: var(--navy-2); color: rgba(255,255,255,.78); padding: 60px 0 24px;
+    }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+    footer .brand-name { color: #fff; }
+    footer .brand-name span { color: var(--cian); }
+    footer p.about { margin-top: 16px; font-size: .92rem; max-width: 320px; }
+    footer h4 { color: #fff; margin-bottom: 16px; font-size: 1rem; }
+    footer .fcol a { display: block; padding: 6px 0; font-size: .92rem; transition: .2s; }
+    footer .fcol a:hover { color: var(--cian); padding-left: 5px; }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 40px; padding-top: 20px; text-align: center; font-size: .85rem; }
+
+    /* WhatsApp float: clean circle, pulse via ::before (no extra child element) */
+    .wa-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #25D366; color: #fff;
+      box-shadow: 0 8px 24px rgba(37,211,102,.5);
+      transition: transform .25s;
+    }
+    .wa-float::before {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(37,211,102,.5); animation: pulse 2s infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 30px; height: 30px; display: block; position: relative; z-index: 1; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)} 70%{box-shadow:0 0 0 16px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Mobile menu ---------- */
+    .mobile-menu {
+      position: fixed; inset: 0 0 0 auto; width: min(320px, 82vw); background: #fff; z-index: 150;
+      transform: translateX(100%); transition: transform .3s ease; box-shadow: -10px 0 40px rgba(0,0,0,.15);
+      padding: 90px 28px 28px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a { padding: 14px 8px; border-bottom: 1px solid #f0f2f8; font-weight: 600; color: var(--navy); }
+    .mobile-menu a:hover { color: var(--azul); }
+    .mobile-menu .btn { margin-top: 18px; justify-content: center; }
+    .menu-close { position: absolute; top: 24px; right: 24px; background: none; border: 0; font-size: 1.8rem; color: var(--navy); cursor: pointer; line-height: 1; }
+    .backdrop { position: fixed; inset: 0; background: rgba(15,20,40,.45); z-index: 140; opacity: 0; visibility: hidden; transition: .3s; }
+    .backdrop.open { opacity: 1; visibility: visible; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .nav-links, .nav-cta .btn { display: none; }
+      .hamburger { display: flex; }
+      /* [2] Hide scroll cue on mobile/tablet */
+      .scroll-cue { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card-side { justify-content: flex-start; }
+      .hero-quick { max-width: 100%; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { order: -1; max-width: 520px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .conv-grid { grid-template-columns: repeat(3, 1fr); }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      footer p.about { max-width: none; }
+    }
+    @media (max-width: 620px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .esp-list { grid-template-columns: 1fr; gap: 12px; }
+      .conv-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .conv-item { padding: 16px 10px; min-height: 80px; }
+      .conv-logo { font-size: .82rem; gap: 7px; }
+      .conv-logo .badge { width: 28px; height: 28px; border-radius: 7px; font-size: .75rem; flex: none; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .hero-badges { gap: 18px; }
+      .about-img .float-stat { left: 50%; transform: translateX(-50%); bottom: -28px; }
+    }
+    @media (max-width: 400px) {
+      .conv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+
+    <!-- ============ HEADER ============ -->
+    <header class="nav" :class="{ scrolled: scrolled }">
+      <div class="container nav-inner">
+        <a href="#inicio" class="brand" @click="closeMenu">
+          <img src="assets/images/logo-guest-medical.png" alt="GMA Assistance" />
+          <span class="brand-name">GMA<span>ASSISTANCE</span></span>
+        </a>
+        <nav class="nav-links">
+          <a v-for="l in navLinks" :key="l.id" :href="'#' + l.id">{{ l.label }}</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-primary" :href="waLink" target="_blank" rel="noopener">Solicitar atención</a>
+          <button class="hamburger" @click="menuOpen = true" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="backdrop" :class="{ open: menuOpen }" @click="closeMenu"></div>
+    <aside class="mobile-menu" :class="{ open: menuOpen }">
+      <button class="menu-close" @click="closeMenu" aria-label="Cerrar menú">&times;</button>
+      <a v-for="l in navLinks" :key="l.id" :href="'#' + l.id" @click="closeMenu">{{ l.label }}</a>
+      <a class="btn btn-primary" :href="waLink" target="_blank" rel="noopener" @click="closeMenu">Solicitar atención</a>
+    </aside>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=80&auto=format">
+        <source src="https://videos.pexels.com/video-files/4122849/4122849-hd_1920_1080_25fps.mp4" type="video/mp4" />
+      </video>
+      <div class="overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Guest Medical Assistance</p>
+            <h1>Atención médica en la <span class="accent">comodidad de su hogar</span></h1>
+            <p class="sub">Cuidados, tratamientos y controles médicos profesionales a domicilio, con seguimiento integral de pacientes y control completo de insumos. Atención humana, cercana y disponible 24/7.</p>
+            <div class="hero-actions">
+              <!-- [1] Calendar outline icon, properly aligned in flex -->
+              <a class="btn btn-cian" :href="waLink" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+                </svg>
+                Agendar visita
+              </a>
+              <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+            </div>
+            <div class="hero-badges">
+              <div class="b" v-for="s in stats" :key="s.t"><strong>{{ s.n }}</strong><span>{{ s.t }}</span></div>
+            </div>
+          </div>
+          <div class="hero-card-side">
+            <div class="hero-quick">
+              <h3>Atención 24/7</h3>
+              <p>Coordine una visita médica domiciliaria en minutos.</p>
+              <div class="qrow">
+                <div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.24 1z"/></svg></div>
+                <div><b>+593 (0) 993 543 014</b></div>
+              </div>
+              <div class="qrow">
+                <div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div><b>admin@guestmedical.com.ec</b></div>
+              </div>
+              <div class="qrow">
+                <div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+                <div><b>Quito · Pichincha, Ecuador</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- [2] scroll-cue hidden via CSS at ≤980px -->
+      <div class="scroll-cue"><div class="mouse"></div>Desliza</div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section-pad bg-soft" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Nuestros servicios</p>
+          <span class="pill-title">Servicios</span>
+          <p class="lead">Un sistema integral de atención médica domiciliaria que combina profesionales de salud, tecnología y control total de insumos para cuidar a su familia en casa.</p>
+        </div>
+        <div class="cards-grid">
+          <!-- [3] Icons rendered via v-html with outline SVGs defined in Vue data -->
+          <article class="card reveal" v-for="(s, i) in servicios" :key="i" :style="{ transitionDelay: (i * 0.07) + 's' }">
+            <div class="icon" v-html="s.icon"></div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.desc }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESPECIALIDADES ============ -->
+    <section class="section-pad especialidades" id="especialidades">
+      <div class="hex-bg"></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Equipo multidisciplinario</p>
+          <span class="pill-title">Especialidades médicas</span>
+          <p class="lead">Contamos con especialistas para cada necesidad, llevando atención de calidad hospitalaria directamente a su domicilio.</p>
+        </div>
+        <div class="esp-list">
+          <div class="esp-item reveal" v-for="(e, i) in especialidades" :key="i" :style="{ transitionDelay: (i * 0.04) + 's' }">
+            <span class="dot"></span>{{ e }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section class="section-pad" id="nosotros">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img reveal">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=900&q=80&auto=format" alt="Atención médica domiciliaria" />
+            <div class="float-stat">
+              <span class="n">+10</span>
+              <span class="t">años cuidando familias</span>
+            </div>
+          </div>
+          <div class="about-text reveal">
+            <p class="eyebrow">Nosotros</p>
+            <h2>Cuidado profesional con calidez humana</h2>
+            <div class="tabs">
+              <div class="tab" v-for="t in Object.keys(about)" :key="t" :class="{ active: activeAbout === t }" @click="activeAbout = t">{{ about[t].label }}</div>
+            </div>
+            <p class="about-body">{{ about[activeAbout].text }}</p>
+            <ul class="values-list">
+              <li v-for="(v, i) in about[activeAbout].points" :key="i">
+                <svg class="ck" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ v }}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote-card reveal">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="q">Guest Medical es una creación nacida en el corazón de nuestra familia, luego de haber recorrido un largo camino en <b>atención domiciliaria</b> en servicios de salud, con un enfoque altamente profesional y con el espíritu de servicio a disposición de las personas y sus familias que solicitan el servicio.</p>
+          <div class="author">
+            <div class="name">Dr. Fernando Espinosa H.</div>
+            <div class="role">Gerente General</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <section class="section-pad testi" id="testimonios">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" style="color: var(--cian)">Testimonios</p>
+          <span class="pill-title">Lo que dicen nuestros pacientes</span>
+        </div>
+        <div class="testi-wrap reveal">
+          <!-- [6] autoplay muted loop + custom mute toggle button -->
+          <div class="video-frame">
+            <video :ref="'v' + activeTesti" :key="activeTesti" autoplay muted loop playsinline :poster="testimonios[activeTesti].poster">
+              <source :src="testimonios[activeTesti].video" type="video/mp4" />
+            </video>
+            <button class="mute-btn" @click="toggleMute" :aria-label="isMuted ? 'Activar sonido' : 'Silenciar'">
+              <!-- Speaker-off (muted state) -->
+              <svg v-if="isMuted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+              <!-- Speaker-on (unmuted state) -->
+              <svg v-else viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+              </svg>
+            </button>
+          </div>
+          <div class="testi-meta">
+            <div class="name">{{ testimonios[activeTesti].name }}</div>
+            <div class="role">{{ testimonios[activeTesti].role }}</div>
+          </div>
+          <div class="testi-nav">
+            <button v-for="(t, i) in testimonios" :key="i" :class="{ active: activeTesti === i }" @click="activeTesti = i">{{ t.name }}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONVENIOS ============ -->
+    <section class="section-pad bg-soft" id="convenios">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Aliados estratégicos</p>
+          <span class="pill-title">Convenios</span>
+          <p class="lead">Trabajamos junto a aseguradoras, clínicas y empresas para que más personas accedan a atención médica domiciliaria de calidad.</p>
+        </div>
+        <div class="conv-grid">
+          <div class="conv-item reveal" v-for="(c, i) in convenios" :key="i" :style="{ transitionDelay: (i * 0.05) + 's' }">
+            <div class="conv-logo"><span class="badge">{{ c.abbr }}</span>{{ c.name }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <!-- [7] Form removed; right column shows only map -->
+    <section class="section-pad" id="contacto">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Estamos para ayudarle</p>
+          <span class="pill-title">Contacto</span>
+        </div>
+        <div class="contact-grid">
+          <!-- Info card -->
+          <div class="contact-card reveal">
+            <h3>Atención 24/7</h3>
+            <div class="c-row">
+              <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.24 1z"/></svg></div>
+              <div class="info"><b>Teléfonos</b><span>+593 (0) 993 543 014<br>+593 (0) 986 809 338</span></div>
+            </div>
+            <div class="c-row">
+              <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4l-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7z"/></svg></div>
+              <div class="info"><b>Messenger</b><span>@gma.care</span></div>
+            </div>
+            <div class="c-row">
+              <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div class="info"><b>Correo</b><span>admin@guestmedical.com.ec</span></div>
+            </div>
+            <div class="c-row">
+              <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+              <div class="info"><b>Dirección</b><span>Av. Eloy Alfaro N30-10 y Alemania. Edificio Fortune Plaza, Torre Alemania, Oficina 102. Quito, Pichincha, Ecuador</span></div>
+            </div>
+            <div class="socials">
+              <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 9h3V6h-3c-2 0-3 1.3-3 3.2V11H9v3h2v7h3v-7h2.5l.5-3H14V9.5c0-.4.3-.5.6-.5z"/></svg></a>
+              <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 8.5A3.5 3.5 0 1015.5 12 3.5 3.5 0 0012 8.5zm5-2a1 1 0 11-1 1 1 1 0 011-1zM12 4c2.3 0 2.6 0 3.5.05a4.5 4.5 0 014.45 4.45C20 9.4 20 9.7 20 12s0 2.6-.05 3.5a4.5 4.5 0 01-4.45 4.45C14.6 20 14.3 20 12 20s-2.6 0-3.5-.05A4.5 4.5 0 014.05 15.5C4 14.6 4 14.3 4 12s0-2.6.05-3.5A4.5 4.5 0 018.5 4.05C9.4 4 9.7 4 12 4zm0 1.8c-2.25 0-2.5 0-3.4.05a2.7 2.7 0 00-2.7 2.7C5.85 9.5 5.85 9.75 5.85 12s0 2.5.05 3.4a2.7 2.7 0 002.7 2.7c.9.05 1.15.05 3.4.05s2.5 0 3.4-.05a2.7 2.7 0 002.7-2.7c.05-.9.05-1.15.05-3.4s0-2.5-.05-3.4a2.7 2.7 0 00-2.7-2.7C14.5 5.8 14.25 5.8 12 5.8z"/></svg></a>
+              <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.94 8.5H4.3V20h2.64zM5.62 4a1.53 1.53 0 100 3.06 1.53 1.53 0 000-3.06zM20 13.4c0-2.8-1.5-4.1-3.5-4.1a3 3 0 00-2.7 1.5h-.04V8.5H11.2V20h2.64v-5.7c0-1.5.28-2.95 2.14-2.95s1.84 1.7 1.84 3v5.65H20z"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Map only (form removed) -->
+          <div class="map-col reveal">
+            <div class="map-wrap">
+              <iframe
+                src="https://www.google.com/maps?q=Av.%20Eloy%20Alfaro%20y%20Alemania%2C%20Quito%2C%20Ecuador&output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación GMA Assistance"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site">
+      <div class="container">
+        <div class="foot-grid">
+          <div>
+            <div class="brand" style="gap:12px;">
+              <img src="assets/images/logo-guest-medical.png" alt="GMA Assistance" style="height:54px; background:#fff; border-radius:12px; padding:4px;" />
+              <span class="brand-name">GMA<span>ASSISTANCE</span></span>
+            </div>
+            <p class="about">Atención médica domiciliaria profesional en Quito, Ecuador. Cuidados, tratamientos y controles médicos con seguimiento integral de pacientes, disponibles 24/7.</p>
+          </div>
+          <div class="fcol">
+            <h4>Enlaces</h4>
+            <a v-for="l in navLinks" :key="l.id" :href="'#' + l.id">{{ l.label }}</a>
+          </div>
+          <div class="fcol">
+            <h4>Contacto</h4>
+            <a :href="waLink" target="_blank" rel="noopener">+593 993 543 014</a>
+            <a href="mailto:admin@guestmedical.com.ec">admin@guestmedical.com.ec</a>
+            <a href="#contacto">Quito · Pichincha, Ecuador</a>
+          </div>
+        </div>
+        <div class="foot-bottom">© {{ year }} GMA Assistance · Guest Medical Assistance. Todos los derechos reservados.</div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp float: pure circle, pulse via CSS ::before -->
+    <a class="wa-float" :href="waLink" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <!--
+        SimpleIcons WhatsApp path — 3 sub-paths in opposite winding directions so the
+        phone handset renders as a green "cutout" inside the white speech bubble.
+        fill="white" prevents any inheritance issues.
+      -->
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <!-- Vue -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    const { createApp } = Vue;
+
+    // [3] Outline SVG icons — medical-themed, stroke-based
+    const ic = {
+      // House with medical cross — Atención médica domiciliaria
+      home: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M12 11v4m-2-2h4"/></svg>`,
+      // Syringe/injection — Cuidados y tratamientos
+      care: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4"/><path d="M5 21l-3 3"/><path d="M14.5 5.5L19.5 10.5L10 20l-5-5 9.5-9.5z"/><path d="M10 10l4 4"/><path d="M8 12l1.5 1.5"/></svg>`,
+      // Clipboard with checkmark — Controles médicos
+      check: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v13a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><polyline points="9 12 11 14 15 10"/></svg>`,
+      // Person + medical cross — Enfermería a domicilio
+      nurse: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M6 21v-1a6 6 0 0112 0v1"/><path d="M10 5h4M12 3v4"/></svg>`,
+      // Heartbeat / ECG line — Seguimiento de pacientes
+      track: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 8 4 11 20 13 10 15 14 17 12 22 12"/></svg>`,
+      // Open box with list lines — Control de inventario
+      box: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`
+    };
+
+    createApp({
+      data() {
+        return {
+          scrolled: false,
+          menuOpen: false,
+          isMuted: true, // [6] tracks mute state of current testimonial video
+          year: new Date().getFullYear(),
+          waLink: 'https://wa.me/593993543014?text=' + encodeURIComponent('Hola, deseo información sobre atención médica domiciliaria.'),
+          navLinks: [
+            { id: 'inicio',        label: 'Inicio' },
+            { id: 'servicios',     label: 'Servicios' },
+            { id: 'especialidades',label: 'Especialidades' },
+            { id: 'nosotros',      label: 'Nosotros' },
+            { id: 'convenios',     label: 'Convenios' },
+            { id: 'contacto',      label: 'Contacto' }
+          ],
+          stats: [
+            { n: '+10', t: 'Años de experiencia' },
+            { n: '24/7', t: 'Disponibilidad' },
+            { n: '+5k', t: 'Pacientes atendidos' }
+          ],
+          servicios: [
+            { icon: ic.home,  title: 'Atención médica domiciliaria',  desc: 'Médicos a domicilio para consultas, diagnóstico y tratamiento sin que el paciente salga de casa.' },
+            { icon: ic.care,  title: 'Cuidados y tratamientos en casa', desc: 'Curaciones, administración de medicamentos, terapias y cuidados post-operatorios profesionales.' },
+            { icon: ic.check, title: 'Controles médicos',              desc: 'Seguimiento de signos vitales, enfermedades crónicas y controles periódicos programados.' },
+            { icon: ic.nurse, title: 'Enfermería a domicilio',         desc: 'Personal de enfermería capacitado para acompañamiento, cuidado de adultos mayores y pacientes.' },
+            { icon: ic.track, title: 'Seguimiento de pacientes',       desc: 'Historial clínico digital y monitoreo continuo para una atención coordinada y segura.' },
+            { icon: ic.box,   title: 'Control de inventario de insumos', desc: 'Gestión integral de insumos y medicamentos para garantizar disponibilidad en cada visita.' }
+          ],
+          especialidades: [
+            'Medicina Familiar', 'Medicina Interna', 'Pediatría', 'Ginecología-Obstetricia',
+            'Traumatología', 'Psicología', 'Radiología e Imagen', 'Neumología',
+            'Cardiología', 'Geriatría', 'Fisioterapia', 'Nutrición', 'Enfermería'
+          ],
+          activeAbout: 'mision',
+          about: {
+            mision: {
+              label: 'Misión',
+              text: 'Brindar atención médica domiciliaria profesional, humana y oportuna, llevando la calidad hospitalaria al hogar de cada paciente.',
+              points: ['Atención centrada en el paciente y su familia', 'Equipo médico multidisciplinario', 'Tecnología para el seguimiento clínico']
+            },
+            vision: {
+              label: 'Visión',
+              text: 'Ser la red de atención médica domiciliaria de referencia en Ecuador, reconocida por su excelencia, calidez y cobertura.',
+              points: ['Cobertura nacional progresiva', 'Innovación en salud digital', 'Alianzas con aseguradoras y clínicas']
+            },
+            valores: {
+              label: 'Valores',
+              text: 'Nuestro trabajo se sostiene en principios que ponen siempre primero el bienestar de las personas.',
+              points: ['Profesionalismo y ética médica', 'Empatía y trato humano', 'Confidencialidad y seguridad del paciente']
+            }
+          },
+          activeTesti: 0,
+          testimonios: [
+            {
+              name: 'Familia Espinosa',
+              role: 'Atención a adulto mayor',
+              video: 'https://videos.pexels.com/video-files/4133023/4133023-hd_1920_1080_30fps.mp4',
+              poster: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1100&q=80&auto=format'
+            },
+            {
+              name: 'María C.',
+              role: 'Cuidados post-operatorios',
+              video: 'https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_25fps.mp4',
+              poster: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=1100&q=80&auto=format'
+            },
+            {
+              name: 'Carlos M.',
+              role: 'Control de paciente crónico',
+              video: 'https://videos.pexels.com/video-files/855029/855029-hd_1920_1080_30fps.mp4',
+              poster: 'https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1100&q=80&auto=format'
+            }
+          ],
+          convenios: [
+            { name: 'Seguros Vida', abbr: 'SV' },
+            { name: 'Salud Total',  abbr: 'ST' },
+            { name: 'ClíniCare',   abbr: 'CC' },
+            { name: 'MediPlus',    abbr: 'M+' },
+            { name: 'AsisFarma',   abbr: 'AF' },
+            { name: 'Hogar Sano',  abbr: 'HS' },
+            { name: 'BienEstar',   abbr: 'BE' },
+            { name: 'VitalGroup',  abbr: 'VG' }
+          ]
+        };
+      },
+      watch: {
+        // Reset mute state and force play when switching testimonial video
+        activeTesti() {
+          this.isMuted = true;
+          this.$nextTick(() => {
+            const v = this.$refs['v' + this.activeTesti];
+            if (v) { v.muted = true; v.play().catch(() => {}); }
+          });
+        }
+      },
+      methods: {
+        closeMenu() { this.menuOpen = false; },
+        onScroll() { this.scrolled = window.scrollY > 40; },
+        toggleMute() {
+          const v = this.$refs['v' + this.activeTesti];
+          if (v) { v.muted = !v.muted; this.isMuted = v.muted; }
+        }
+      },
+      mounted() {
+        window.addEventListener('scroll', this.onScroll, { passive: true });
+        this.onScroll();
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              // Force play testimonial videos when they scroll into view (mobile browsers)
+              const vid = e.target.querySelector('video');
+              if (vid) vid.play().catch(() => {});
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        this.$nextTick(() => document.querySelectorAll('.reveal').forEach(el => obs.observe(el)));
+      },
+      beforeUnmount() { window.removeEventListener('scroll', this.onScroll); }
+    }).mount('#app');
+  </script>
+</body>
+</html>
